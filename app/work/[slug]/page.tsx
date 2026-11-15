@@ -18,8 +18,8 @@ export async function generateMetadata({
   const work = workItems.find((item) => item.slug === slug);
 
   return work
-    ? { title: `${work.title} — wafflasurl` }
-    : { title: "Work not found — wafflasurl" };
+    ? { title: `work[${work.title}]` }
+    : { title: "work[not found]" };
 }
 
 export default function WorkDetailPage({

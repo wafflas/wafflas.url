@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { PlaceholderPage } from "@/components/layout/PlaceholderPage";
 
 export const metadata: Metadata = {
-  title: "Contact — wafflasurl",
-  description: "Contact Wafflasurl about a creative development project.",
+  title: "contact",
+  description: "Contact wafflas.url about a creative development project.",
 };
 
 export default function ContactPage() {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 
 export const metadata: Metadata = {
-  title: "About — wafflasurl",
+  title: "about",
   description:
     "Georgios Giannikakis, also known as Wafflas, is a creative developer based in Athens, Greece.",
 };

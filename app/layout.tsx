@@ -7,7 +7,10 @@ import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "wafflasurl — creative developer",
+  title: {
+    default: "wafflas.url - home",
+    template: "wafflas.url - %s",
+  },
   description:
     "Currently focused on creating weird & exciting websites for cool people.",
   icons: { icon: "/wafflasurl%20_logo.svg" },

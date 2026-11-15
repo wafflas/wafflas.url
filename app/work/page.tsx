@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Header } from "@/components/layout/Header";
 import { WorkList } from "@/components/work/WorkList";
+import { WorkListSkeleton } from "@/components/work/skeletons/WorkListSkeleton";
 
 export const metadata: Metadata = {
-  title: "Work — wafflasurl",
-  description: "Selected creative development work by Wafflasurl.",
+  title: "work",
+  description: "Selected creative development work by wafflas.url.",
 };
 
 export default function WorkPage() {
@@ -17,7 +19,9 @@ export default function WorkPage() {
         Skip to content
       </a>
       <Header />
-      <WorkList />
+      <Suspense fallback={<WorkListSkeleton />}>
+        <WorkList />
+      </Suspense>
     </div>
   );
 }
