@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useRef,
-} from "react";
+import { createContext, useCallback, useContext, useRef } from "react";
 
 const HomeIntroPlaybackContext = createContext<(() => boolean) | null>(null);
 
@@ -18,6 +13,9 @@ export function HomeIntroPlaybackProvider({
 
   const claimPlayback = useCallback(() => {
     if (hasPlayed.current) return false;
+
+    const navigation = window.performance.getEntriesByType("navigation")[0];
+    if (!navigation || new URL(navigation.name).pathname !== "/") return false;
 
     hasPlayed.current = true;
     return true;

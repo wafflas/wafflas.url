@@ -29,6 +29,7 @@ export function ProjectGallery({
     <div
       role="region"
       aria-label="Project images"
+      data-header-scroll
       tabIndex={0}
       className="space-y-2 p-2 focus-visible:outline-offset-[-3px] md:min-h-0 md:flex-1 md:overflow-y-auto md:overscroll-contain"
     >

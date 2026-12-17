@@ -91,13 +91,14 @@ export function HomeIntro({ children }: { children: React.ReactNode }) {
   const shouldPlay = useRef<boolean | null>(null);
   const started = useRef(false);
   const finished = useRef(false);
-  const [active, setActive] = useState(true);
-  const [spinning, setSpinning] = useState(false);
+  const [active, setActive] = useState(false);
+  const [spinning, setSpinning] = useState(true);
 
   const finish = useCallback(() => {
     if (finished.current) return;
     finished.current = true;
     timeline.current?.kill();
+    timeline.current = null;
     restoreReveal.current?.();
     restoreReveal.current = null;
     if (root.current) {
@@ -274,20 +275,21 @@ export function HomeIntro({ children }: { children: React.ReactNode }) {
   );
 
   useLayoutEffect(() => {
-    if (shouldPlay.current === null) {
-      shouldPlay.current = claimPlayback();
-    }
-    if (!shouldPlay.current) {
-      finish();
-      return;
-    }
+    if (finished.current) return;
 
-    finished.current = false;
-    started.current = false;
+    if (shouldPlay.current === null) {
+      shouldPlay.current = claimPlayback() && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
+    if (!shouldPlay.current) return;
+
+    setActive(true);
+    setSpinning(false);
+  }, [claimPlayback]);
+
+  useLayoutEffect(() => {
+    if (!active) return;
+
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const frame = requestAnimationFrame(() => {
-      if (motion.matches) finish();
-    });
     const timeout = window.setTimeout(finish, 9000);
     const onMotionChange = () => {
       if (motion.matches) finish();
@@ -298,15 +300,13 @@ export function HomeIntro({ children }: { children: React.ReactNode }) {
     motion.addEventListener("change", onMotionChange);
     window.addEventListener("resize", onResize);
     return () => {
-      cancelAnimationFrame(frame);
       clearTimeout(timeout);
       motion.removeEventListener("change", onMotionChange);
       window.removeEventListener("resize", onResize);
-      timeline.current?.kill();
-      restoreReveal.current?.();
-      restoreReveal.current = null;
+      // Cached routes clean up their effects when hidden. Close an intro in progress.
+      finish();
     };
-  }, [claimPlayback, finish]);
+  }, [active, finish]);
 
   return (
     <IntroContext.Provider value={{ active, spinning, assemble, finish }}>
@@ -317,19 +317,14 @@ export function HomeIntro({ children }: { children: React.ReactNode }) {
       >
         {children}
         {active && (
-          <>
-            <canvas
-              ref={canvas}
-              aria-hidden="true"
-              className="pointer-events-none fixed inset-0 z-30 h-dvh w-screen select-none"
-              draggable={false}
-            />
-          </>
+          <canvas
+            ref={canvas}
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 z-30 h-dvh w-screen select-none"
+            draggable={false}
+          />
         )}
       </div>
-      <noscript>
-        <style>{`.home-intro header, .home-intro h1, .home-intro .home-waffle { opacity: 1 !important; visibility: visible !important; }`}</style>
-      </noscript>
     </IntroContext.Provider>
   );
 }
