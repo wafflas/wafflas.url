@@ -10,8 +10,7 @@ import {
 } from "react";
 import { createAsciiObject, type AsciiObjectInstance } from "@/components/ui/AsciiWaffle";
 import { asciiGlyphs } from "@/lib/ascii/glyphs";
-
-const autoRotateSpeed = 2;
+import { defaultWaffleLook } from "./waffleLook";
 
 type IntroBridge = {
   active: boolean;
@@ -37,6 +36,23 @@ function placeCanvas(
   if (!parent || canvas.parentElement === parent) return;
   parent.appendChild(canvas);
 }
+
+const lookOptions = {
+  ascii: defaultWaffleLook.ascii,
+  cellSize: defaultWaffleLook.cellSize,
+  cellAspect: defaultWaffleLook.cellAspect,
+  contrast: defaultWaffleLook.contrast,
+  edgeContrast: defaultWaffleLook.edgeContrast,
+  exposure: defaultWaffleLook.exposure,
+  environmentIntensity: defaultWaffleLook.environmentIntensity,
+  roughness: defaultWaffleLook.roughness,
+  scale: defaultWaffleLook.scale,
+  yOffset: defaultWaffleLook.yOffset,
+  fov: defaultWaffleLook.fov,
+  cameraDistance: defaultWaffleLook.cameraDistance,
+  autoRotateSpeed: defaultWaffleLook.autoRotateSpeed,
+  invert: defaultWaffleLook.invert,
+};
 
 export function WaffleSpinProvider({
   children,
@@ -81,23 +97,16 @@ export function WaffleSpinProvider({
       { canvas },
       {
         src: "/waffle3d.glb",
-        ascii: true,
         charset: asciiGlyphs,
         colored: false,
         color: "#000000",
-        exposure: 0.85,
-        cellSize: 3.5,
-        edgeContrast: 3.5,
-        contrast: 2.2,
-        environmentIntensity: 0.8,
-        scale: 3.6,
-        yOffset: -0.3,
-        autoRotate: introRef.current?.spinning ?? true,
-        autoRotateSpeed,
-        orbit: !(introRef.current?.active ?? false),
-        zoom: false,
+        xOffset: 0,
         floatIntensity: 0,
         rotationIntensity: 0,
+        zoom: false,
+        ...lookOptions,
+        autoRotate: introRef.current?.spinning ?? true,
+        orbit: !(introRef.current?.active ?? false),
         onLoad: () => setLoaded(true),
         onFirstRender: (frame) => {
           firstCanvasRef.current = frame;
@@ -122,8 +131,8 @@ export function WaffleSpinProvider({
 
   useEffect(() => {
     instanceRef.current?.setOptions({
+      ...lookOptions,
       autoRotate: intro?.spinning ?? true,
-      autoRotateSpeed,
       orbit: !(intro?.active ?? false),
       onLoad: () => setLoaded(true),
       onFirstRender: (frame) => {
