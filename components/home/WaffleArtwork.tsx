@@ -3,6 +3,8 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useState } from "react";
+import { asciiGlyphs } from "@/lib/ascii/glyphs";
+import waffleStill from "@/public/images/waffle-ascii.png";
 import { useHomeIntro } from "./HomeIntro";
 
 const AsciiWaffle = dynamic(() => import("@/components/ui/AsciiWaffle"), {
@@ -22,7 +24,7 @@ export function WaffleArtwork() {
         {!loaded && (
           <Image
             className="object-contain"
-            src="/images/waffle-ascii.png"
+            src={waffleStill}
             alt=""
             draggable={false}
             fill
@@ -34,6 +36,7 @@ export function WaffleArtwork() {
           className="size-full"
           src="/waffle3d.glb"
           ascii
+          charset={asciiGlyphs}
           colored={false}
           color="#000000"
           exposure={0.85}

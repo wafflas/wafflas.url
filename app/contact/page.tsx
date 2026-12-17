@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { PlaceholderPage } from "@/components/layout/PlaceholderPage";
+import { Header } from "@/components/layout/Header";
+import { ContactArtwork } from "./ContactArtwork";
+import { ContactForm } from "./ContactForm";
 
 export const metadata: Metadata = {
   title: "contact",
@@ -8,16 +10,24 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <PlaceholderPage
-      eyebrow="Contact"
-      title="Say hello."
-      description={
-        <p>
-          Contact details are coming soon. Check back shortly to start a
-          conversation about a weird, exciting, or unusually ambitious web
-          project.
-        </p>
-      }
-    />
+    <div className="flex flex-1 flex-col">
+      <a
+        href="#main-content"
+        className="sr-only z-10 bg-background px-4 py-3 focus:not-sr-only focus:absolute focus:top-4 focus:left-4"
+      >
+        Skip to content
+      </a>
+      <Header />
+      <main
+        id="main-content"
+        className="relative isolate grid flex-1 place-items-center overflow-clip border-t border-border px-4 py-12 sm:px-6 lg:px-8"
+      >
+        <ContactArtwork />
+        <div className="relative z-10 w-full max-w-2xl">
+          <h1 className="sr-only">Contact</h1>
+          <ContactForm />
+        </div>
+      </main>
+    </div>
   );
 }

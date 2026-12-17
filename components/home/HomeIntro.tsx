@@ -11,6 +11,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { asciiGlyphs } from "@/lib/ascii/glyphs";
 import { useHomeIntroPlayback } from "./HomeIntroPlayback";
 
 type Particle = {
@@ -25,7 +26,7 @@ type Particle = {
   glyph: string;
 };
 
-const GLYPHS = "01:;+=*#%@/<>[]{}";
+const particleGlyphs = asciiGlyphs.trim();
 gsap.registerPlugin(ScrambleTextPlugin, SplitText);
 const IntroContext = createContext<{
   active: boolean;
@@ -75,7 +76,7 @@ function sampleWaffle(source: HTMLCanvasElement): Particle[] {
         delay: seed * 0.16 + radius * 0.12,
         seed,
         opacity: Math.min(alpha * 2.5, 1),
-        glyph: GLYPHS[Math.floor(seed * GLYPHS.length)],
+        glyph: particleGlyphs[Math.floor(seed * particleGlyphs.length)],
       });
     }
   }
@@ -180,9 +181,9 @@ export function HomeIntro({ children }: { children: React.ReactNode }) {
             Math.round(6 * (1 + (perspective - 1) * remaining) * 2) / 2;
           context.font = `${fontSize}px ui-monospace, monospace`;
           const scramble =
-            Math.floor(time * 9 + particle.seed * 40) % GLYPHS.length;
+            Math.floor(time * 9 + particle.seed * 40) % particleGlyphs.length;
           context.fillText(
-            local < 0.7 ? GLYPHS[scramble] : particle.glyph,
+            local < 0.7 ? particleGlyphs[scramble] : particle.glyph,
             x,
             y,
           );
