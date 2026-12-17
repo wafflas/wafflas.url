@@ -1,7 +1,4 @@
-import {
-  workPlaceholderDescription,
-  type WorkItem,
-} from "@/components/work/workItems";
+import type { WorkItem } from "@/components/work/workItems";
 import { ScrambleLink } from "@/components/ui/ScrambleText";
 
 export function WorkDetails({ work }: { work: WorkItem }) {
@@ -15,7 +12,7 @@ export function WorkDetails({ work }: { work: WorkItem }) {
         {work.title}
       </h2>
       <p className="pt-1 text-xs leading-tight text-foreground/70 md:max-w-md md:pt-0 lg:text-sm">
-        {workPlaceholderDescription}
+        {work.description}
       </p>
       <ScrambleLink
         href={`/work/${work.slug}`}

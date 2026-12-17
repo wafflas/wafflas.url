@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { useState } from "react";
 import {
+  getWorkImageFrame,
   WorkImageSkeleton,
-  workImageFrameClassName,
 } from "@/components/work/skeletons/WorkImageSkeleton";
 import type { WorkImageData } from "@/components/work/workItems";
 
@@ -17,9 +17,10 @@ export function WorkImage({ image, priority = false }: WorkImageProps) {
   const [status, setStatus] = useState<"loading" | "loaded" | "error">(
     "loading",
   );
+  const { className, style, sizes } = getWorkImageFrame(image);
 
   return (
-    <div className={workImageFrameClassName} aria-busy={status === "loading"}>
+    <div className={className} style={style} aria-busy={status === "loading"}>
       {status === "loading" && <WorkImageSkeleton />}
       {status === "error" ? (
         <div
@@ -35,8 +36,8 @@ export function WorkImage({ image, priority = false }: WorkImageProps) {
           alt={image.alt}
           fill
           preload={priority}
-          sizes="(min-width: 1536px) 780px, (min-width: 1280px) 700px, (min-width: 1024px) 600px, (min-width: 768px) 480px, 300px"
-          className={`pointer-events-none object-cover select-none motion-safe:transition-opacity motion-safe:duration-300 ${status === "loaded" ? "opacity-100" : "opacity-0"}`}
+          sizes={sizes}
+          className={`pointer-events-none object-contain select-none motion-safe:transition-opacity motion-safe:duration-300 ${status === "loaded" ? "opacity-100" : "opacity-0"}`}
           draggable={false}
           onLoad={() => setStatus("loaded")}
           onError={() => setStatus("error")}

@@ -1,9 +1,6 @@
 import { ProjectGallery } from "@/components/work-detail/ProjectGallery";
 import { ProjectMetadata } from "@/components/work-detail/ProjectMetadata";
-import {
-  workPlaceholderDescription,
-  type WorkItem,
-} from "@/components/work/workItems";
+import type { WorkItem } from "@/components/work/workItems";
 
 export function ProjectDetail({ work }: { work: WorkItem }) {
   return (
@@ -22,18 +19,14 @@ export function ProjectDetail({ work }: { work: WorkItem }) {
             {work.title}
           </h1>
           <p className="mt-3 max-w-md text-xs leading-relaxed text-foreground/70 sm:text-sm">
-            {workPlaceholderDescription}
+            {work.description}
           </p>
         </div>
 
-        <div className="mt-6 space-y-5 border-t border-border pt-5 md:mt-auto">
-          <ProjectMetadata title="Awards">
-            <p>Awwwards — Honorable Mention</p>
-            <p>CSSDA — Special Kudos</p>
-          </ProjectMetadata>
+        <div className="mt-6 border-t border-border pt-5 md:mt-auto">
           <ProjectMetadata title="Credits">
             <p>Creative direction — {work.client}</p>
-            <p>Design &amp; development — wafflas.url</p>
+            <p>Design &amp; development — {work.designAndDevelopmentCredit ?? "wafflas.url"}</p>
           </ProjectMetadata>
         </div>
       </aside>

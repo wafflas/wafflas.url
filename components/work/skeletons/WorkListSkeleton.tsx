@@ -1,6 +1,6 @@
 import {
+  getWorkImageFrame,
   WorkImageSkeleton,
-  workImageFrameClassName,
 } from "@/components/work/skeletons/WorkImageSkeleton";
 import { workItems } from "@/components/work/workItems";
 
@@ -36,14 +36,14 @@ export function WorkListSkeleton() {
               </div>
               <div className="w-full min-w-0 overflow-hidden md:flex-1">
                 <div className="flex gap-2 px-4 md:py-12 md:pt-2.5 md:pr-5 md:pl-0">
-                  {work.images.slice(0, 2).map((image, index) => (
-                    <div
-                      key={`${image.src}-${index}`}
-                      className={workImageFrameClassName}
-                    >
-                      <WorkImageSkeleton />
-                    </div>
-                  ))}
+                  {work.images.slice(0, 2).map((image) => {
+                    const { className, style } = getWorkImageFrame(image);
+                    return (
+                      <div key={image.src} className={className} style={style}>
+                        <WorkImageSkeleton />
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>

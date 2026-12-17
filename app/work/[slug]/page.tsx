@@ -18,7 +18,7 @@ export async function generateMetadata({
   const work = workItems.find((item) => item.slug === slug);
 
   return work
-    ? { title: `work[${work.title}]` }
+    ? { title: `work[${work.title}]`, description: work.description }
     : { title: "work[not found]" };
 }
 
