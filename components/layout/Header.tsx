@@ -46,35 +46,75 @@ function HeaderContent({ pathname }: { pathname: string }) {
       const travelToCenter = (element: HTMLElement) =>
         row.clientWidth / 2 - (element.offsetLeft + element.offsetWidth / 2);
 
-      const timeline = gsap.timeline({ paused: true, defaults: { immediateRender: false } });
+      const timeline = gsap.timeline({
+        paused: true,
+        defaults: { immediateRender: false },
+      });
       const firstLinkStart = 0.05;
       const linkStagger = 0.05;
       const linkDuration = 0.4;
       const fadeDuration = 0.105;
-      const lastLinkArrival = firstLinkStart + (links.length - 1) * linkStagger + linkDuration;
+      const lastLinkArrival =
+        firstLinkStart + (links.length - 1) * linkStagger + linkDuration;
 
       timeline
         .set(nav, { pointerEvents: "none" }, 0.001)
-        .fromTo(logo, { x: 0, rotation: 0 }, {
-          x: () => travelToCenter(logo), rotation: 360, duration: 0.51, ease: "power1.inOut",
-        }, 0)
-        .fromTo(logo, { scale: 1 }, {
-          scale: 1.04, duration: 0.035, ease: "power1.out",
-        }, lastLinkArrival)
-        .fromTo(logo, { scale: 1.04 }, {
-          scale: 1, duration: 0.055, ease: "power2.out",
-        }, lastLinkArrival + 0.035);
+        .fromTo(
+          logo,
+          { x: 0, rotation: 0 },
+          {
+            x: () => travelToCenter(logo),
+            rotation: 360,
+            duration: 0.51,
+            ease: "power1.inOut",
+          },
+          0,
+        )
+        .fromTo(
+          logo,
+          { scale: 1 },
+          {
+            scale: 1.04,
+            duration: 0.035,
+            ease: "power1.out",
+          },
+          lastLinkArrival,
+        )
+        .fromTo(
+          logo,
+          { scale: 1.04 },
+          {
+            scale: 1,
+            duration: 0.055,
+            ease: "power2.out",
+          },
+          lastLinkArrival + 0.035,
+        );
 
       links.forEach((link, index) => {
         const start = firstLinkStart + index * linkStagger;
         timeline
-          .fromTo(link, { x: 0, scale: 1 }, {
-            x: () => travelToCenter(link), scale: 0.15, duration: linkDuration,
-            ease: "power1.in",
-          }, start)
-          .fromTo(link, { opacity: 1 }, {
-            opacity: 0, duration: fadeDuration, ease: "power2.in",
-          }, start + linkDuration - fadeDuration);
+          .fromTo(
+            link,
+            { x: 0, scale: 1 },
+            {
+              x: () => travelToCenter(link),
+              scale: 0.15,
+              duration: linkDuration,
+              ease: "power1.in",
+            },
+            start,
+          )
+          .fromTo(
+            link,
+            { opacity: 1 },
+            {
+              opacity: 0,
+              duration: fadeDuration,
+              ease: "power2.in",
+            },
+            start + linkDuration - fadeDuration,
+          );
       });
 
       let compact = false;
@@ -83,7 +123,8 @@ function HeaderContent({ pathname }: { pathname: string }) {
 
       const showForKeyboard = () => {
         const focused = document.activeElement;
-        if (!row.contains(focused) || !focused?.matches(":focus-visible")) return false;
+        if (!row.contains(focused) || !focused?.matches(":focus-visible"))
+          return false;
         if (compact || timeline.time() > 0) timeline.pause(0);
         compact = false;
         turnY = scrollY;
@@ -91,10 +132,21 @@ function HeaderContent({ pathname }: { pathname: string }) {
       };
 
       function handleScroll({ target }: Event) {
-        const gallery = target instanceof HTMLElement && target.hasAttribute("data-header-scroll") ? target : null;
+        const gallery =
+          target instanceof HTMLElement &&
+          target.hasAttribute("data-header-scroll")
+            ? target
+            : null;
         if (target !== document && !gallery) return;
 
-        scrollY = Math.max(0, gallery?.scrollTop ?? window.scrollY);
+        const rawY = gallery ? gallery.scrollTop : window.scrollY;
+        const maxY = gallery
+          ? Math.max(0, gallery.scrollHeight - gallery.clientHeight)
+          : Math.max(
+              0,
+              document.documentElement.scrollHeight - window.innerHeight,
+            );
+        scrollY = Math.min(Math.max(0, rawY), maxY);
         if (showForKeyboard()) return;
 
         if (compact) {
@@ -105,7 +157,8 @@ function HeaderContent({ pathname }: { pathname: string }) {
           timeline.reverse();
         } else {
           turnY = Math.min(turnY, scrollY);
-          if (scrollY < collapseAfter || scrollY - turnY < directionThreshold) return;
+          if (scrollY < collapseAfter || scrollY - turnY < directionThreshold)
+            return;
           compact = true;
           turnY = scrollY;
           timeline.play();
@@ -119,7 +172,10 @@ function HeaderContent({ pathname }: { pathname: string }) {
       });
       resize.observe(row);
       resize.observe(nav);
-      document.addEventListener("scroll", handleScroll, { capture: true, passive: true });
+      document.addEventListener("scroll", handleScroll, {
+        capture: true,
+        passive: true,
+      });
       row.addEventListener("focusin", showForKeyboard);
 
       return () => {
@@ -134,8 +190,16 @@ function HeaderContent({ pathname }: { pathname: string }) {
 
   return (
     <header className="sticky top-0 z-20 shrink-0 py-6 sm:py-8">
-      <div ref={rowRef} className="relative flex items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link ref={logoRef} href="/" aria-label="Wafflasurl home" className="relative z-10 shrink-0">
+      <div
+        ref={rowRef}
+        className="relative flex items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
+      >
+        <Link
+          ref={logoRef}
+          href="/"
+          aria-label="Wafflasurl home"
+          className="relative z-10 shrink-0"
+        >
           <Logo className="size-12 sm:size-16" />
         </Link>
         <nav ref={navRef} aria-label="Main navigation">
@@ -166,7 +230,12 @@ function HeaderContent({ pathname }: { pathname: string }) {
                 <ScrambleLink
                   href={item.href}
                   aria-label={`Go to ${item.label} page`}
-                  aria-current={pathname === item.href || pathname.startsWith(`${item.href}/`) ? "page" : undefined}
+                  aria-current={
+                    pathname === item.href ||
+                    pathname.startsWith(`${item.href}/`)
+                      ? "page"
+                      : undefined
+                  }
                   className={`inline-flex min-h-11 items-center ${pathname === item.href || pathname.startsWith(`${item.href}/`) ? "text-foreground/40" : "text-foreground"}`}
                 >
                   {item.label}
