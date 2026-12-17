@@ -13,6 +13,7 @@ import {
 } from "react";
 import { asciiGlyphs } from "@/lib/ascii/glyphs";
 import { useHomeIntroPlayback } from "./HomeIntroPlayback";
+import { useWaffleSpin } from "./WaffleSpin";
 
 type Particle = {
   x: number;
@@ -85,6 +86,7 @@ function sampleWaffle(source: HTMLCanvasElement): Particle[] {
 
 export function HomeIntro({ children }: { children: React.ReactNode }) {
   const claimPlayback = useHomeIntroPlayback();
+  const { setIntro } = useWaffleSpin();
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const timeline = useRef<gsap.core.Timeline | null>(null);
@@ -274,6 +276,11 @@ export function HomeIntro({ children }: { children: React.ReactNode }) {
     },
     [finish],
   );
+
+  useLayoutEffect(() => {
+    setIntro({ active, spinning, assemble, finish });
+    return () => setIntro(null);
+  }, [active, spinning, assemble, finish, setIntro]);
 
   useLayoutEffect(() => {
     if (finished.current) return;

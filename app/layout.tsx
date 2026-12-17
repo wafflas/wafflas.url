@@ -3,6 +3,7 @@ import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { GeistPixelSquare } from "geist/font/pixel";
 import { HomeIntroPlaybackProvider } from "@/components/home/HomeIntroPlayback";
+import { WaffleSpinProvider } from "@/components/home/WaffleSpin";
 import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
 
@@ -28,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           className="pointer-events-none fixed inset-0 -z-10 bg-grain opacity-(--grain-opacity) motion-safe:animate-grain"
         />
         <HomeIntroPlaybackProvider>
-          {children}
+          <WaffleSpinProvider>{children}</WaffleSpinProvider>
         </HomeIntroPlaybackProvider>
         <Footer />
       </body>

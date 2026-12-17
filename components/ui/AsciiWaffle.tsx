@@ -82,6 +82,8 @@ export interface AsciiObjectInstance {
   setOptions: (options: AsciiObjectOptions) => void;
   /** Re-read canvas size. Call when the element is resized. */
   resize: () => void;
+  /** Mark the canvas as visible and restart the render loop if needed. */
+  resume: () => void;
   /** Stop the loop and release all GPU resources. */
   destroy: () => void;
 }
@@ -1453,6 +1455,10 @@ export function createAsciiObject(
       startLoop();
     },
     resize,
+    resume() {
+      inView = true;
+      startLoop();
+    },
     destroy() {
       disposed = true;
       loadToken += 1;
