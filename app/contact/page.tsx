@@ -20,7 +20,7 @@ export default function ContactPage() {
       <Header />
       <main
         id="main-content"
-        className="relative isolate grid flex-1 place-items-center overflow-clip border-t border-border px-4 py-12 sm:px-6 lg:px-8"
+        className="relative isolate grid flex-1 place-items-center overflow-clip border-t border-border px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
       >
         <ContactArtwork />
         <div className="relative z-10 w-full max-w-2xl">
