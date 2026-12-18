@@ -1,4 +1,4 @@
-import { WaffleArtwork } from "@/components/home/WaffleArtwork";
+import { WaffleArtwork } from "@/components/artwork/waffle/WaffleArtwork";
 
 export function HomeHero() {
   return (

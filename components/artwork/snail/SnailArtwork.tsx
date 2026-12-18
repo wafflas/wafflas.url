@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { paintAsciiGrid } from "@/lib/ascii/glyphs";
-import { createDeskPainter, deskHeight, deskWidth } from "./deskScene";
+import { useArtworkTimes } from "../shared/ArtworkPositionContext";
+import { paintAsciiGrid } from "../shared/glyphs";
+import { createSnailPainter, snailUnits } from "./snail";
 
-const frameInterval = 1000 / 16;
+const lapSeconds = 48;
+const frameInterval = 1000 / 24;
 
-export function AboutArtwork() {
+export function SnailArtwork() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const times = useArtworkTimes();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -16,26 +19,45 @@ export function AboutArtwork() {
     const sampler = sample.getContext("2d", { willReadFrequently: true });
     if (!canvas || !context || !sampler) return;
 
-    const paintDesk = createDeskPainter();
+    const paintSnail = createSnailPainter();
     const font = getComputedStyle(canvas).fontFamily;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let width = 0;
     let height = 0;
     let frame = 0;
     let lastFrame = 0;
-    let elapsed = reducedMotion.matches ? 4.15 : 0;
+    let size = 0;
     let inView = false;
 
     function draw() {
       if (!context || !sampler || !width || !height) return;
-      sampler.clearRect(0, 0, sample.width, sample.height);
+      const elapsed = times.current.snail;
+      // Two vertical waves per lap make a figure eight through the text.
+      const angle = (elapsed / lapSeconds) * 2 * Math.PI - Math.PI / 4;
+      const rangeX = (width - size) * 0.46;
+      const rangeY = (height - size) * 0.37;
+      const x = width / 2 + rangeX * Math.sin(angle);
+      const y = height / 2 - rangeY * Math.sin(2 * angle);
+      const heading = Math.atan2(
+        -2 * rangeY * Math.cos(2 * angle),
+        rangeX * Math.cos(angle),
+      );
+      const { width: columns, height: rows } = sample;
+      sampler.clearRect(0, 0, columns, rows);
       sampler.save();
-      sampler.scale(sample.width / deskWidth, sample.height / deskHeight);
-      paintDesk(sampler, elapsed);
+      sampler.translate(columns / 2, rows / 2);
+      sampler.scale(columns / snailUnits, rows / snailUnits);
+      sampler.rotate(heading);
+      paintSnail(sampler, elapsed);
       sampler.restore();
 
       context.clearRect(0, 0, width, height);
-      paintAsciiGrid(context, sampler, { left: 0, top: 0, width, height });
+      paintAsciiGrid(context, sampler, {
+        left: x - size / 2,
+        top: y - size / 2,
+        width: size,
+        height: size,
+      });
     }
 
     function resize() {
@@ -46,9 +68,10 @@ export function AboutArtwork() {
       if (!width || !height) return;
 
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
-      const fontSize = width < 420 ? 5.5 : 6.5;
-      sample.width = Math.ceil(width / (fontSize * 0.66));
-      sample.height = Math.ceil(height / fontSize);
+      size = Math.min(width * 0.32, height, 144);
+      const fontSize = size / 30;
+      sample.width = Math.ceil(size / (fontSize * 0.66));
+      sample.height = 30;
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -63,7 +86,7 @@ export function AboutArtwork() {
       if (!lastFrame) lastFrame = now;
       const delta = now - lastFrame;
       if (delta >= frameInterval) {
-        elapsed += delta / 1000;
+        times.current.snail += delta / 1000;
         lastFrame = now;
         draw();
       }
@@ -96,14 +119,14 @@ export function AboutArtwork() {
       reducedMotion.removeEventListener("change", updateMotion);
       document.removeEventListener("visibilitychange", updateMotion);
     };
-  }, []);
+  }, [times]);
 
   return (
     <canvas
       ref={canvasRef}
       role="img"
-      aria-label="ASCII drawing of a desk at 2 a.m. with a CRT monitor, a mug of coffee, and a small beetle"
-      className="pointer-events-none block aspect-[32/25] w-full opacity-80"
+      aria-label="Small ASCII snail with a spiral shell"
+      className="pointer-events-none absolute inset-0 size-full opacity-40 sm:opacity-55"
     />
   );
 }

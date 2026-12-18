@@ -1,6 +1,6 @@
 import { HomeHero } from "@/components/home/HomeHero";
 import { Header } from "@/components/layout/Header";
-import { HomeIntro } from "@/components/home/HomeIntro";
+import { HomeIntro } from "@/components/artwork/waffle/HomeIntro";
 
 export default function Home() {
   return (

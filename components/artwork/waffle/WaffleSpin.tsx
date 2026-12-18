@@ -8,8 +8,8 @@ import {
   useRef,
   useState,
 } from "react";
-import { createAsciiObject, type AsciiObjectInstance } from "@/components/ui/AsciiWaffle";
-import { asciiGlyphs } from "@/lib/ascii/glyphs";
+import { createAsciiObject, type AsciiObjectInstance } from "./AsciiWaffle";
+import { asciiGlyphs } from "../shared/glyphs";
 import { defaultWaffleLook } from "./waffleLook";
 
 type IntroBridge = {

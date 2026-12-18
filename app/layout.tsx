@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { GeistPixelSquare } from "geist/font/pixel";
-import { HomeIntroPlaybackProvider } from "@/components/home/HomeIntroPlayback";
-import { WaffleSpinProvider } from "@/components/home/WaffleSpin";
+import { ArtworkPositionProvider } from "@/components/artwork/shared/ArtworkPositionContext";
+import { HomeIntroPlaybackProvider } from "@/components/artwork/waffle/HomeIntroPlayback";
+import { WaffleSpinProvider } from "@/components/artwork/waffle/WaffleSpin";
 import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
 
@@ -29,7 +30,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           className="pointer-events-none fixed inset-0 -z-10 bg-grain opacity-(--grain-opacity) motion-safe:animate-grain"
         />
         <HomeIntroPlaybackProvider>
-          <WaffleSpinProvider>{children}</WaffleSpinProvider>
+          <WaffleSpinProvider>
+            <ArtworkPositionProvider>{children}</ArtworkPositionProvider>
+          </WaffleSpinProvider>
         </HomeIntroPlaybackProvider>
         <Footer />
       </body>

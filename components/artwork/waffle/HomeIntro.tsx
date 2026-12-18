@@ -11,7 +11,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { asciiGlyphs } from "@/lib/ascii/glyphs";
+import { asciiGlyphs } from "../shared/glyphs";
 import { useHomeIntroPlayback } from "./HomeIntroPlayback";
 import { useWaffleSpin } from "./WaffleSpin";
 

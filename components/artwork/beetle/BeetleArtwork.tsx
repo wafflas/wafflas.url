@@ -1,15 +1,17 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { createBeetlePainter } from "@/lib/ascii/beetle";
-import { paintAsciiGrid } from "@/lib/ascii/glyphs";
+import { useArtworkTimes } from "../shared/ArtworkPositionContext";
+import { createBeetlePainter } from "./beetle";
+import { paintAsciiGrid } from "../shared/glyphs";
 
 const spriteUnits = 156;
 const lapSeconds = 36;
 const frameInterval = 1000 / 24;
 
-export function ContactArtwork() {
+export function BeetleArtwork() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const times = useArtworkTimes();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -26,10 +28,10 @@ export function ContactArtwork() {
     let spriteSize = 0;
     let frame = 0;
     let lastFrame = 0;
-    let elapsed = 0;
 
     function draw() {
       if (!context || !sampler || !width || !height) return;
+      const elapsed = times.current.beetle;
       const { width: columns, height: rows } = sample;
       const progress = (elapsed / lapSeconds) * 2 * Math.PI - 0.84;
       const rangeX = Math.max(0, width - spriteSize) * 0.46;
@@ -84,7 +86,7 @@ export function ContactArtwork() {
       if (!lastFrame) lastFrame = now;
       const delta = now - lastFrame;
       if (delta >= frameInterval) {
-        elapsed += delta / 1000;
+        times.current.beetle += delta / 1000;
         lastFrame = now;
         draw();
       }
@@ -112,7 +114,7 @@ export function ContactArtwork() {
       reducedMotion.removeEventListener("change", updateMotion);
       document.removeEventListener("visibilitychange", updateMotion);
     };
-  }, []);
+  }, [times]);
 
   return (
     <canvas

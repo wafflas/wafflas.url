@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
-import { ContactArtwork } from "./ContactArtwork";
+import { BeetleArtwork } from "@/components/artwork/beetle/BeetleArtwork";
 import { ContactForm } from "./ContactForm";
 
 export const metadata: Metadata = {
@@ -22,7 +22,7 @@ export default function ContactPage() {
         id="main-content"
         className="relative isolate grid flex-1 place-items-center overflow-clip border-t border-border px-4 py-16 sm:px-6 sm:py-20 lg:px-8"
       >
-        <ContactArtwork />
+        <BeetleArtwork />
         <div className="relative z-10 w-full max-w-2xl">
           <h1 className="sr-only">Contact</h1>
           <ContactForm />

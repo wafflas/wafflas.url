@@ -81,7 +81,7 @@ export function ContactForm() {
             maxLength={5000}
             rows={4}
             placeholder="What do you have in mind?"
-            className={`${fieldClass} resize-y placeholder:text-foreground/30`}
+            className={`${fieldClass} resize-y placeholder:text-foreground/0`}
           />
         </label>
 
